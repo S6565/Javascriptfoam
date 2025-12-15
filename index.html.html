@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Registration Form</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+  }
+
+  form {
+    background: #fff;
+    padding: 20px;
+    max-width: 500px;
+    margin: auto;
+    border-radius: 8px;
+  }
+
+  label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+  }
+
+  .error {
+    color: red;
+    font-size: 13px;
+  }
+
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  .summary {
+    background: #e8f5e9;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
+</head>
+
+<body>
+
+<form id="regForm">
+
+<h2>Registration Form</h2>
+
+<label>First Name</label>
+<input type="text" id="fname">
+<div class="error" id="fnameErr"></div>
+
+<label>Last Name</label>
+<input type="text" id="lname">
+
+<label>Surname / Family Name</label>
+<input type="text" id="sname">
+
+<label>Email</label>
+<input type="text" id="email">
+<div class="error" id="emailErr"></div>
+
+<label>Password</label>
+<input type="password" id="password">
+<div class="error" id="passErr"></div>
+
+<label>Confirm Password</label>
+<input type="password" id="cpassword">
+<div class="error" id="cpassErr"></div>
+
+<label>Gender</label>
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+<div class="error" id="genderErr"></div>
+
+<label>Country</label>
+<select id="country">
+  <option value="">Select Country</option>
+  <option>Pakistan</option>
+  <option>India</option>
+  <option>USA</option>
+</select>
+<div class="error" id="countryErr"></div>
+
+<label>
+  <input type="checkbox" id="terms"> I agree to Terms & Conditions
+</label>
+<div class="error" id="termsErr"></div>
+
+<button type="submit" id="submitBtn" disabled>Submit</button>
+
+</form>
+
+<script>
+const form = document.getElementById("regForm");
+const submitBtn = document.getElementById("submitBtn");
+
+function validateForm() {
+  let valid = true;
+
+  // First Name
+  if (fname.value.length < 5) {
+    fnameErr.textContent = "First name must be at least 5 characters";
+    valid = false;
+  } else {
+    fnameErr.textContent = "";
+  }
+
+  // Email
+  if (!email.value.includes("@")) {
+    emailErr.textContent = "Email must contain @";
+    valid = false;
+  } else {
+    emailErr.textContent = "";
+  }
+
+  // Password
+  const passPattern = /^(?=.*[A-Z]).{8,}$/;
+  if (!passPattern.test(password.value)) {
+    passErr.textContent = "Password must be 8 characters & 1 uppercase";
+    valid = false;
+  } else {
+    passErr.textContent = "";
+  }
+
+  // Confirm Password
+  if (cpassword.value !== password.value || cpassword.value === "") {
+    cpassErr.textContent = "Passwords do not match";
+    valid = false;
+  } else {
+    cpassErr.textContent = "";
+  }
+
+  // Gender
+  if (!document.querySelector('input[name="gender"]:checked')) {
+    genderErr.textContent = "Please select gender";
+    valid = false;
+  } else {
+    genderErr.textContent = "";
+  }
+
+  // Country
+  if (country.value === "") {
+    countryErr.textContent = "Please select a country";
+    valid = false;
+  } else {
+    countryErr.textContent = "";
+  }
+
+  // Terms
+  if (!terms.checked) {
+    termsErr.textContent = "You must accept terms";
+    valid = false;
+  } else {
+    termsErr.textContent = "";
+  }
+
+  submitBtn.disabled = !valid;
+  return valid;
+}
+
+// Live validation
+form.addEventListener("input", validateForm);
+form.addEventListener("change", validateForm);
+
+// Submit
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+  if (!validateForm()) return;
+
+  const summary = document.createElement("div");
+  summary.classList.add("summary");
+
+  const h3 = document.createElement("h3");
+  h3.textContent = "Registration Summary";
+
+  const name = document.createElement("p");
+  name.textContent = "Name: " + fname.value + " " + lname.value;
+
+  const emailText = document.createElement("p");
+  emailText.textContent = "Email: " + email.value;
+
+  const countryText = document.createElement("p");
+  countryText.textContent = "Country: " + country.value;
+
+  const genderText = document.createElement("p");
+  genderText.textContent = "Gender: " +
+    document.querySelector('input[name="gender"]:checked').value;
+
+  summary.appendChild(h3);
+  summary.appendChild(name);
+  summary.appendChild(emailText);
+  summary.appendChild(countryText);
+  summary.appendChild(genderText);
+
+  document.body.appendChild(summary);
+
+  form.reset();
+  submitBtn.disabled = true;
+});
+</script>
+
+</body>
+</html>
